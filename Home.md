@@ -2,7 +2,7 @@ Welcome to the jets wiki!
 
 Jets targets to the client side usage scenarios, not for the server side. It is built with Rust and gonna to have unified user experience across all the platforms: Windows, Linux, MacOS, Android, iOS.
 
-Jets can directly read the config of [xray](https://xtls.github.io/config/) and [v2ray](https://www.v2fly.org/config/overview.html). But it currently only supports a small portion of their existing features. For the features that has been implemented, please refer to [README.md](https://github.com/zhangsan946/jets/blob/main/README.md).
+Jest is fully compatible with [xray](https://xtls.github.io/config/) and [v2ray](https://www.v2fly.org/config/overview.html), which means it can directly read xray/v2ray's existing config file. But it currently only supports a small portion of their existing features. For the features that has been implemented, please refer to **Features** section on [README.md](https://github.com/zhangsan946/jets/blob/main/README.md#features).
 
 In additional:
 
