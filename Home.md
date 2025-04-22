@@ -1,1 +1,13 @@
 Welcome to the jets wiki!
+
+Jets targets to the client side usage scenarios, not for the server side. It is built with Rust and gonna to have unified user experience across all the platforms: Windows, Linux, MacOS, Android, iOS.
+
+Jets can directly read the config of [xray](https://xtls.github.io/config/) and [v2ray](https://www.v2fly.org/config/overview.html). But it currently only supports a small portion of their existing features. For the features that has been implemented, please refer to [README.md](https://github.com/zhangsan946/jets/blob/main/README.md).
+
+In additional:
+
+1. log level can either be set in config file `log -> loglevel` or overwitten with `RUST_LOG` environment variable. It supports module-granularity level config, refer to https://docs.rs/env_logger/latest/env_logger/#enabling-logging for details.
+
+2. Set environment variable of `JETS_RESOURCES_DIR` if `geoip.dat` and `geosite.dat` is put in a seperate folder rather then the current working directory.
+
+3. To export tls key material for wireshark analysis, set environment variable of `SSLKEYLOGFILE`. Refer to https://wiki.wireshark.org/TLS for details.
