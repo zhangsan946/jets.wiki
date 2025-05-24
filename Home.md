@@ -11,3 +11,27 @@ In additional:
 2. Set environment variable of `JETS_RESOURCES_DIR` if `geoip.dat` and `geosite.dat` is put in a seperate folder rather then the current working directory.
 
 3. To export tls key material for wireshark analysis, set environment variable of `SSLKEYLOGFILE`. Refer to https://wiki.wireshark.org/TLS for details.
+
+4. The json config for a TUN inbound:
+  ```
+  {
+    "inbounds": [
+      {
+        "listen": "",
+        "port": 0,
+        "protocol": "tun",
+        "settings": {
+          "name": "tun name",
+      	"address": "198.18.0.2/24",
+      	"destination": "198.18.0.1"
+        },
+        "streamSettings": {},
+        "tag": "tag name",
+        "sniffing": {
+      	"enabled": true,
+      	"destOverride": ["http", "tls"]
+        }
+      }
+    ]
+  }
+  ```
