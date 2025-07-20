@@ -13,6 +13,7 @@ In additional:
 3. To export tls key material for wireshark analysis, set environment variable of `SSLKEYLOGFILE`. Refer to https://wiki.wireshark.org/TLS for details.
 
 4. Supports DNS inbound. When set, jets can be used as a DNS server and to resolve incoming DNS query. Refer to https://xtls.github.io/config/dns.html for the DNS configuration. An example of setting up a local DNS server:
+
   ```
   {
     "inbounds": [
@@ -26,6 +27,7 @@ In additional:
   }
   ```
 5. Supports TUN inbound. An example of creating a tun interface with name `wintun`, ip `198.18.0.2/24` and gateway `198.18.0.1`:
+
   ```
   {
     "inbounds": [
