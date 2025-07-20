@@ -14,39 +14,53 @@ In additional:
 
 4. Supports DNS inbound. When set, jets can be used as a DNS server and to resolve incoming DNS query. Refer to https://xtls.github.io/config/dns.html for the DNS configuration. An example of setting up a local DNS server:
 
-  ```
-  {
-    "inbounds": [
-      {
-        "listen": "127.0.0.1",
-        "port": 53,
-        "protocol": "dns",
-        "tag": "dns-in"
-      }
-    ]
-  }
-  ```
+    ```
+    {
+      "inbounds": [
+        {
+          "listen": "127.0.0.1",
+          "port": 53,
+          "protocol": "dns",
+          "tag": "dns-in"
+        }
+      ]
+    }
+    ```
 5. Supports TUN inbound. An example of creating a tun interface with name `wintun`, ip `198.18.0.2/24` and gateway `198.18.0.1`:
 
-  ```
-  {
-    "inbounds": [
-      {
-        "listen": "",
-        "port": 0,
-        "protocol": "tun",
-        "settings": {
-          "name": "wintun",
-      	  "address": "198.18.0.2/24",
-      	  "destination": "198.18.0.1"
-        },
-        "streamSettings": {},
-        "tag": "tun-in",
-        "sniffing": {
-      	  "enabled": true,
-      	  "destOverride": ["http", "tls"]
+    ```
+    {
+      "inbounds": [
+        {
+          "listen": "",
+          "port": 0,
+          "protocol": "tun",
+          "settings": {
+            "name": "wintun",
+            "address": "198.18.0.2/24",
+            "destination": "198.18.0.1"
+          },
+          "streamSettings": {},
+          "tag": "tun-in",
+          "sniffing": {
+      	    "enabled": true,
+      	    "destOverride": ["http", "tls"]
+          }
         }
-      }
-    ]
-  }
-  ```
+      ]
+    }
+    ```
+
+    It also supports to intercept the specific DNS requests(to some ip:port address) sent through the tun interface and use the build-in DNS capability to handle the DNS query and response. For example, to intercept the DNS requests to `1.1.1.1:53`:
+    
+    ```
+    "settings": {
+       "name": "wintun",
+       "address": "198.18.0.2/24",
+       "destination": "198.18.0.1",
+       "interceptDns": {
+         "address": "1.1.1.1",
+         "port": "53"
+       }
+    },
+    ```
